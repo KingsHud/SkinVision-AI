@@ -1,0 +1,5 @@
+kind,group,image_id,lesion_id,dx
+identical file,1,ISIC_0024366,HAM_0002300,nv
+identical file,1,ISIC_0029861,HAM_0002300,nv
+identical file,2,ISIC_0024777,HAM_0001895,nv
+identical file,2,ISIC_0029938,HAM_0001895,nv

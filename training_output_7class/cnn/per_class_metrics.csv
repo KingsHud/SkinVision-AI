@@ -1,0 +1,8 @@
+class,name,precision,recall,f1,support
+akiec,Actinic keratosis / Bowen's disease,0.2027,0.283,0.2362,53
+bcc,Basal cell carcinoma,0.2611,0.5541,0.355,74
+bkl,Benign keratosis,0.3563,0.5207,0.4231,169
+df,Dermatofibroma,0.0,0.0,0.0,21
+mel,Melanoma,0.2922,0.5607,0.3842,173
+nv,Melanocytic nevus (mole),0.9611,0.573,0.718,993
+vasc,Vascular lesion,0.3051,0.7826,0.439,23

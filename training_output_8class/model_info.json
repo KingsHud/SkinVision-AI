@@ -1,0 +1,68 @@
+{
+  "model_file": "model.keras",
+  "task": "multiclass",
+  "architecture": "efficientnetb0",
+  "classes": [
+    "ak",
+    "bcc",
+    "bkl",
+    "df",
+    "mel",
+    "nv",
+    "scc",
+    "vasc"
+  ],
+  "class_names": [
+    "Actinic keratosis",
+    "Basal cell carcinoma",
+    "Benign keratosis",
+    "Dermatofibroma",
+    "Melanoma",
+    "Melanocytic nevus (mole)",
+    "Squamous cell carcinoma",
+    "Vascular lesion"
+  ],
+  "class_types": [
+    "pre-cancerous",
+    "malignant",
+    "benign",
+    "benign",
+    "malignant",
+    "benign",
+    "malignant",
+    "benign"
+  ],
+  "malignant_classes": [
+    "bcc",
+    "mel",
+    "scc"
+  ],
+  "img_size": 224,
+  "input": "RGB, resized to img_size x img_size (PIL bicubic, as in main.py), raw pixel values 0-255; scaling is inside the model",
+  "selection": "highest validation macro-F1 among: efficientnetb0, efficientnetv2b3",
+  "split": "70/15/15 by lesion (same-lesion photos and duplicates kept together), stratified by class, seed 42",
+  "split_counts": {
+    "train": 17684,
+    "val": 3831,
+    "test": 3812
+  },
+  "quick_run": false,
+  "trained_at": "2026-12-21T14:19:15",
+  "hardware": "Tesla T4",
+  "tensorflow": "2.20.0",
+  "keras": "3.10.0",
+  "validation_macro_f1": 0.5409,
+  "test_metrics": {
+    "accuracy": 0.6493,
+    "balanced_accuracy": 0.5509,
+    "macro_precision": 0.468,
+    "macro_recall": 0.5509,
+    "macro_f1": 0.4922,
+    "weighted_f1": 0.6698,
+    "macro_roc_auc_ovr": 0.9137,
+    "melanoma_recall": 0.5587,
+    "melanoma_auc": 0.8506,
+    "malignant_vs_benign_auc": 0.8526
+  },
+  "dataset": "ISIC 2019 Training (BCN_20000, HAM10000, MSK), challenge.isic-archive.com, licence CC BY-NC 4.0"
+}

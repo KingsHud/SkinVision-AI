@@ -1,0 +1,65 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.env
+
+# ---- Added for GitHub: keep big, private and machine-specific files out ----
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Secrets (database address, login-token key). .env.example shows what to put in .env
+.env.*
+!.env.example
+
+# Photos people uploaded to the site (private)
+uploads/
+
+# Training images: download ISIC 2019 separately (see README)
+dataset/
+
+# Local backup copies made while editing
+backup_*/
+
+# Model files: most are over GitHub's 100 MB limit. Only the model the website uses is kept.
+*.h5
+*.keras
+!training_output_8class/model.keras
+
+# Quick test runs on a few photos (not real results)
+training_output_quick/
+training_output_7class_quick/
+
+# Old browser model with only 1 of its 23 parts, and third-party PDFs
+public/model/
+Guide.pdf
+Prevention.pdf
+WHO.pdf
+
+# Bolt.new editor settings
+.bolt/

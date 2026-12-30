@@ -1,0 +1,30 @@
+Skin-photo check - measured results
+
+Rule: average cosine similarity to the 5 closest of 160 reference skin-lesion photos
+(EfficientNetB0 'gap' features of the 8-disease model). Below 0.30: rejected as not a skin photo.
+0.30 to 0.38: accepted with a warning. 0.38 and above: accepted.
+Thresholds were chosen from the skin photos only (not tuned on the non-skin pictures).
+
+Skin photos (should be accepted):
+Held-out dermoscopy (test split)   n=   80  rejected   0.0%  warned   0.0%  accepted 100.0%
+Same photos, altered (6 kinds)     n=  480  rejected   0.0%  warned   4.4%  accepted  95.6%
+  - zoomed out                     n=   80  rejected   0.0%  warned  12.5%  accepted  87.5%
+  - blurred                        n=   80  rejected   0.0%  warned   1.2%  accepted  98.8%
+  - darker                         n=   80  rejected   0.0%  warned   0.0%  accepted 100.0%
+  - brighter                       n=   80  rejected   0.0%  warned   2.5%  accepted  97.5%
+  - rotated                        n=   80  rejected   0.0%  warned   8.8%  accepted  91.2%
+  - small low-quality JPEG         n=   80  rejected   0.0%  warned   1.2%  accepted  98.8%
+
+Not skin photos (should be rejected):
+All non-skin pictures              n= 1090  rejected  98.5%  warned   1.2%  accepted   0.3%
+  - ImageNet samples               n= 1000  rejected  98.7%  warned   1.1%  accepted   0.2%
+  - scikit-image / OpenCV samples  n=   52  rejected  94.2%  warned   3.8%  accepted   1.9%
+  - screenshots & synthetic        n=   38  rejected 100.0%  warned   0.0%  accepted   0.0%
+
+Non-skin pictures accepted: n03223299_doormat.JPEG, n03314780_face_powder.JPEG, sk_retina.png
+Non-skin pictures accepted with a warning: n01968897_chambered_nautilus.JPEG, n02091134_whippet.JPEG, n02110185_Siberian_husky.JPEG, n02231487_walking_stick.JPEG, n02441942_weasel.JPEG, n02877765_bottlecap.JPEG, n03291819_envelope.JPEG, n03729826_matchstick.JPEG, n04209239_shower_curtain.JPEG, n04553703_washbasin.JPEG, n07734744_mushroom.JPEG, cv_starry_night.jpg, sk_moon.png
+
+Limits: no real smartphone (non-dermoscopy) skin photos were available to test, only the altered versions above.
+Photos of whole people (portraits, people in swimwear) score low and are rejected; the check expects a close-up of the skin spot.
+Data: reference and held-out skin photos from HAM10000 (part of ISIC 2019, CC BY-NC 4.0); non-skin pictures from the
+imagenet-sample-images repository (one per ImageNet class), scikit-image and OpenCV sample images, app screenshots and simple synthetic images.
